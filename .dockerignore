@@ -1,0 +1,6 @@
+.git
+backend/node_modules
+frontend/node_modules
+backend/data
+backend/.env
+npm-debug.log

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarkarii Secure Portal</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro-panel">
+        <p class="eyebrow">Sarkarii Secure API</p>
+        <h1>One portal for users, sessions, admins, and hardening controls.</h1>
+        <p class="intro-copy">
+          This version uses short-lived access tokens, refresh-cookie sessions,
+          role-based access control, audit logging, rate limiting, password
+          policy enforcement, and account lock protection.
+        </p>
+        <div class="feature-grid">
+          <article>
+            <span>01</span>
+            <h2>API-first auth</h2>
+            <p>Access tokens stay out of local storage and refresh through cookies.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h2>Admin controls</h2>
+            <p>Review users, suspend accounts, unlock users, and change roles.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h2>Security signals</h2>
+            <p>Track sessions, password changes, login events, and audit history.</p>
+          </article>
+        </div>
+        <div class="security-list">
+          <span>Helmet security headers</span>
+          <span>Rate limiting</span>
+          <span>Account lockout</span>
+          <span>Session rotation</span>
+          <span>RBAC admin routes</span>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="workspace-card">
+          <div class="auth-card" id="authCard">
+            <div class="tabs">
+              <button class="tab-button active" data-tab="login" type="button">
+                Login
+              </button>
+              <button class="tab-button" data-tab="register" type="button">
+                Register
+              </button>
+            </div>
+
+            <p class="status-message" id="statusMessage"></p>
+
+            <form class="auth-form active" id="loginForm">
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  required
+                />
+              </label>
+              <button class="primary-button" type="submit">Login securely</button>
+            </form>
+
+            <form class="auth-form" id="registerForm">
+              <label>
+                <span>Full name</span>
+                <input type="text" name="name" placeholder="Anshu Kumar" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="12+ chars, upper, lower, number, symbol"
+                  required
+                />
+              </label>
+              <button class="primary-button" type="submit">Create account</button>
+            </form>
+
+            <p class="helper-copy">
+              Admin users are created intentionally with the backend seed command.
+            </p>
+          </div>
+
+          <section class="app-shell hidden" id="appShell">
+            <header class="app-header">
+              <div>
+                <p class="dashboard-label">Secure workspace</p>
+                <h2 id="welcomeName">Welcome</h2>
+              </div>
+              <div class="header-actions">
+                <span class="badge" id="roleBadge">user</span>
+                <button class="ghost-button" id="logoutButton" type="button">
+                  Logout
+                </button>
+              </div>
+            </header>
+
+            <div class="card-grid">
+              <section class="info-card">
+                <div class="card-heading">
+                  <h3>Profile</h3>
+                  <span class="mini-badge" id="statusBadge">active</span>
+                </div>
+                <dl class="profile-list">
+                  <div>
+                    <dt>Email</dt>
+                    <dd id="profileEmail">-</dd>
+                  </div>
+                  <div>
+                    <dt>User ID</dt>
+                    <dd id="profileId">-</dd>
+                  </div>
+                  <div>
+                    <dt>Joined</dt>
+                    <dd id="profileCreatedAt">-</dd>
+                  </div>
+                  <div>
+                    <dt>Last Login</dt>
+                    <dd id="profileLastLogin">-</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="info-card">
+                <div class="card-heading">
+                  <h3>Change Password</h3>
+                </div>
+                <form class="stack-form" id="passwordForm">
+                  <label>
+                    <span>Current password</span>
+                    <input type="password" name="currentPassword" required />
+                  </label>
+                  <label>
+                    <span>New password</span>
+                    <input
+                      type="password"
+                      name="newPassword"
+                      placeholder="12+ chars, upper, lower, number, symbol"
+                      required
+                    />
+                  </label>
+                  <button class="primary-button" type="submit">Update password</button>
+                </form>
+              </section>
+
+              <section class="info-card sessions-card">
+                <div class="card-heading">
+                  <h3>Active Sessions</h3>
+                </div>
+                <div class="session-list" id="sessionList"></div>
+              </section>
+            </div>
+
+            <section class="admin-shell hidden" id="adminShell">
+              <div class="card-heading admin-heading">
+                <div>
+                  <p class="dashboard-label">Admin Portal</p>
+                  <h3>Operations and security overview</h3>
+                </div>
+              </div>
+
+              <div class="overview-grid" id="overviewGrid"></div>
+
+              <div class="admin-grid">
+                <section class="info-card admin-card">
+                  <div class="card-heading">
+                    <h3>User Directory</h3>
+                  </div>
+                  <div class="table-shell">
+                    <table class="user-table">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Role</th>
+                          <th>Status</th>
+                          <th>Security</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="userTableBody"></tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="info-card audit-card">
+                  <div class="card-heading">
+                    <h3>Audit Trail</h3>
+                  </div>
+                  <div class="audit-list" id="auditList"></div>
+                </section>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

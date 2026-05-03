@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sarkarii-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sarkarii
+      POSTGRES_USER: sarkarii
+      POSTGRES_PASSWORD: sarkarii_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sarkarii -d sarkarii"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sarkarii-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://sarkarii:sarkarii_dev_password@postgres:5432/sarkarii?schema=public
+    ports:
+      - "5000:5000"
+    command: sh -c "npm run db:deploy && npm start"
+
+volumes:
+  postgres_data:

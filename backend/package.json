@@ -1,0 +1,27 @@
+{
+  "name": "sarkarii-auth-backend",
+  "version": "1.0.0",
+  "description": "Secure API-first login system with Prisma, PostgreSQL, and Docker",
+  "main": "src/server.js",
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate",
+    "start": "node src/server.js",
+    "seed:admin": "node src/seedAdmin.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.8.2"
+  }
+}
